@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pádel Lab Academy — German Neuburger · Río Cuarto, Córdoba</title>
+<meta name="description" content="Academia de pádel dirigida por German Neuburger, jugador profesional de 1ª categoría con torneos FIP. Método propio, grupos reducidos y progreso medible en Río Cuarto, Córdoba.">
+<link rel="icon" type="image/svg+xml" href="assets/padel-lab-isotipo-app.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS — Guía de marca Pádel Lab v1·2026 ============ */
+:root{
+  --tinta:#0E1A15;          /* Verde tinta */
+  --tinta-2:#13241C;        /* superficie elevada */
+  --cancha:#14A07A;         /* Verde cancha */
+  --cancha-hi:#1FC796;      /* hover / brillo */
+  --crema:#EAF1EC;          /* Crema */
+  --crema-dim:rgba(234,241,236,.64);
+  --linea:rgba(234,241,236,.14);
+  --tinta-dim:rgba(14,26,21,.66);
+  --linea-oscura:rgba(14,26,21,.16);
+  --display:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --max:1200px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:84px}
+body{
+  font-family:var(--display);
+  background:var(--tinta);
+  color:var(--crema);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--cancha);color:var(--tinta)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+
+/* ============ UTILIDADES ============ */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 6vw}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;font-weight:600;
+  letter-spacing:.38em;text-transform:uppercase;color:var(--cancha);
+  display:flex;align-items:center;gap:14px;
+}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--cancha);flex:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.05}
+h2{font-size:clamp(34px,4.6vw,58px);max-width:14em}
+.section{padding:clamp(90px,11vw,150px) 0}
+.section--crema{background:var(--crema);color:var(--tinta)}
+.section--crema .eyebrow{color:var(--cancha)}
+.lead{font-size:clamp(17px,1.5vw,20px);max-width:34em}
+.section--crema .lead{color:var(--tinta-dim)}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* focus visible */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--cancha-hi);outline-offset:3px;border-radius:2px;
+}
+
+/* ============ BOTONES ============ */
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:13px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  padding:11px 26px;min-height:48px;border-radius:4px;
+  transition:transform .2s var(--ease),background .2s,color .2s,box-shadow .2s;
+  cursor:pointer;white-space:nowrap;
+}
+.btn svg{flex:none}
+.btn--lleno{background:var(--cancha);color:var(--tinta)}
+.btn--lleno:hover{background:var(--cancha-hi);transform:translateY(-2px);box-shadow:0 10px 30px rgba(20,160,122,.35)}
+.btn--borde{border:1.5px solid var(--linea);color:var(--crema)}
+.btn--borde:hover{border-color:var(--cancha);color:var(--cancha-hi)}
+.section--crema .btn--borde{border-color:var(--linea-oscura);color:var(--tinta)}
+.section--crema .btn--borde:hover{border-color:var(--cancha);color:var(--cancha)}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;inset:0 0 auto;z-index:100;
+  background:rgba(14,26,21,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s;
+}
+.nav.is-scrolled{border-bottom-color:var(--linea)}
+.nav__in{max-width:var(--max);margin:0 auto;padding:14px 6vw;display:flex;align-items:center;gap:32px}
+.nav__logo{display:flex;align-items:center;gap:13px;text-decoration:none;flex:none}
+.nav__logo img{height:38px;width:auto}
+.nav__logo b{font-size:17px;font-weight:700;letter-spacing:.02em;line-height:1.1;display:block}
+.nav__logo small{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.5em;color:var(--cancha);display:block}
+.nav__links{display:flex;gap:28px;margin-left:auto;list-style:none}
+.nav__links a{
+  font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;color:var(--crema-dim);
+  transition:color .2s;padding:8px 0;
+}
+.nav__links a:hover{color:var(--cancha-hi)}
+.nav .btn{margin-left:8px;padding:9px 20px;min-height:42px}
+@media(max-width:900px){.nav__links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:480px){
+  .nav .btn{padding:8px 14px;min-height:38px;font-size:11px;letter-spacing:.08em}
+  .nav__logo img{height:34px}
+  .nav__logo span{display:none}
+  .nav__in{gap:16px}
+  .hero__ctas .btn{width:100%;justify-content:center}
+}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:140px 0 0;position:relative;overflow:hidden;
+}
+.hero::before{ /* resplandor de cancha */
+  content:"";position:absolute;right:-20%;top:10%;width:70%;aspect-ratio:1;
+  background:radial-gradient(circle,rgba(20,160,122,.14),transparent 65%);
+  pointer-events:none;
+}
+.hero__grid{
+  max-width:var(--max);margin:0 auto;padding:0 6vw;width:100%;
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(40px,5vw,80px);align-items:center;
+}
+.hero h1{font-size:clamp(44px,6.2vw,84px)}
+.hero h1 em{font-style:normal;color:var(--cancha-hi)}
+.hero .lead{margin:26px 0 38px;color:var(--crema-dim)}
+.hero .lead b{color:var(--crema);font-weight:600}
+.hero__ctas{display:flex;gap:16px;flex-wrap:wrap}
+.hero__proof{
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.24em;
+  color:var(--crema-dim);margin-top:34px;text-transform:uppercase;
+}
+.hero__proof span{color:var(--cancha)}
+@media(max-width:940px){
+  .hero{padding-top:120px}
+  .hero__grid{grid-template-columns:1fr}
+}
+
+/* ---- Plano de cancha (firma visual) ---- */
+.plano{position:relative}
+.plano svg{width:100%;height:auto;display:block}
+.plano .linea-cancha{
+  fill:none;stroke:var(--crema);stroke-opacity:.5;stroke-width:2;
+  stroke-dasharray:2400;stroke-dashoffset:2400;
+  animation:trazar 2.4s var(--ease) .3s forwards;
+}
+.plano .linea-red{stroke:var(--cancha-hi);stroke-opacity:1;animation-delay:1s}
+@keyframes trazar{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.plano .linea-cancha{stroke-dashoffset:0;animation:none}}
+.plano .cota{font-family:var(--mono);font-size:15px;font-weight:500;fill:var(--crema);opacity:.55;letter-spacing:.2em}
+.plano .cota--verde{fill:var(--cancha-hi);opacity:.9}
+.plano .zona{fill:var(--cancha);fill-opacity:0;stroke:none;cursor:pointer;transition:fill-opacity .25s}
+.plano .zona:hover,.plano .zona:focus-visible,.plano .zona.is-activa{fill-opacity:.16}
+.plano__lectura{
+  margin-top:18px;border-top:1px solid var(--linea);padding-top:16px;
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
+  color:var(--crema-dim);min-height:64px;
+}
+.plano__lectura b{color:var(--cancha-hi);font-weight:600;letter-spacing:.2em;display:block;margin-bottom:4px}
+.trayectoria{fill:none;stroke:var(--cancha-hi);stroke-width:2;stroke-dasharray:7 9;opacity:.85}
+.pelota{fill:var(--cancha-hi)}
+@supports (offset-path:path("M0,0")){
+  .pelota{
+    offset-path:path("M120,300 Q400,60 640,210 Q760,285 905,180");
+    animation:volar 3.6s ease-in-out 1.4s infinite alternate;
+  }
+  @media (prefers-reduced-motion:reduce){.pelota{animation:none}}
+}
+@keyframes volar{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* ============ MARQUEE CREDENCIALES ============ */
+.cinta{
+  border-block:1px solid var(--linea);padding:20px 0;overflow:hidden;
+  display:flex;user-select:none;
+}
+.cinta ul{
+  display:flex;gap:56px;list-style:none;flex:none;padding-right:56px;
+  animation:rodar 30s linear infinite;
+  font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--crema-dim);white-space:nowrap;
+}
+.cinta li::before{content:"●";color:var(--cancha);font-size:8px;vertical-align:middle;margin-right:56px}
+@keyframes rodar{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.cinta ul{animation:none}}
+
+/* ============ STATS ============ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--linea);border:1px solid var(--linea);margin-top:clamp(50px,6vw,80px)}
+.stat{background:var(--tinta);padding:34px 28px}
+.stat__n{font-size:clamp(38px,4vw,56px);font-weight:700;letter-spacing:-.03em;color:var(--cancha-hi);font-variant-numeric:tabular-nums}
+.stat__l{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--crema-dim);margin-top:8px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ MÉTODO ============ */
+.metodo__head{display:flex;flex-direction:column;gap:22px;margin-bottom:clamp(48px,6vw,72px)}
+.fases{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.5vw,32px)}
+.fase{
+  border:1px solid var(--linea-oscura);border-radius:6px;padding:34px 30px 38px;
+  background:transparent;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;
+  position:relative;
+}
+.fase:hover{transform:translateY(-6px);border-color:var(--cancha);box-shadow:0 24px 50px -18px rgba(14,26,21,.25)}
+.fase__num{
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.3em;color:var(--cancha);
+  display:block;margin-bottom:22px;
+}
+.fase h3{font-size:24px;margin-bottom:14px}
+.fase p{color:var(--tinta-dim);font-size:16px}
+.fase__dato{
+  margin-top:22px;padding-top:18px;border-top:1px dashed var(--linea-oscura);
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--cancha);
+}
+@media(max-width:860px){.fases{grid-template-columns:1fr}}
+
+/* ============ GERMAN ============ */
+.german{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(44px,6vw,90px);align-items:start}
+.retrato{position:relative;margin-top:10px}
+.retrato__marco{
+  border-radius:6px;overflow:hidden;
+  background:linear-gradient(160deg,var(--cancha) 0%,#0D7C5E 55%,var(--tinta-2) 115%);
+  position:relative;
+}
+.retrato__marco img{
+  width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;
+  filter:grayscale(1) contrast(1.06) brightness(1.14);
+  mix-blend-mode:multiply;
+}
+.retrato::after{ /* borde desplazado */
+  content:"";position:absolute;inset:0;border:1.5px solid var(--cancha);
+  border-radius:6px;transform:translate(16px,16px);z-index:-1;
+}
+.retrato figcaption{
+  position:absolute;left:18px;bottom:16px;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--crema);background:rgba(14,26,21,.72);
+  padding:8px 14px;border-radius:3px;backdrop-filter:blur(4px);
+}
+.german__bio{display:flex;flex-direction:column;gap:22px}
+.german__bio h2{margin-top:20px}
+.german__bio p{color:var(--crema-dim);max-width:36em}
+.german__bio p b{color:var(--crema);font-weight:600}
+.firma{
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--cancha-hi);
+}
+/* timeline */
+.carrera{margin-top:26px;border-left:1.5px solid var(--linea);display:flex;flex-direction:column}
+.hito{position:relative;padding:0 0 30px 34px}
+.hito:last-child{padding-bottom:0}
+.hito::before{
+  content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;
+  background:var(--tinta);border:2.5px solid var(--cancha);
+}
+.hito--hoy::before{background:var(--cancha)}
+.hito__t{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--cancha-hi)}
+.hito__d{color:var(--crema-dim);font-size:15.5px;margin-top:5px;max-width:32em}
+@media(max-width:940px){.german{grid-template-columns:1fr}.retrato{max-width:440px}}
+
+/* ============ PROGRAMAS ============ */
+.programas{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,24px);margin-top:clamp(48px,6vw,72px)}
+.prog{
+  border:1px solid var(--linea-oscura);border-radius:6px;padding:30px 26px;
+  display:flex;flex-direction:column;gap:0;background:#fff2;
+  transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;
+}
+.prog:hover{transform:translateY(-6px);border-color:var(--cancha);box-shadow:0 26px 50px -20px rgba(14,26,21,.3)}
+.prog--destacado{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
+.prog--destacado .prog__tag{color:var(--cancha-hi)}
+.prog--destacado:hover{border-color:var(--cancha)}
+.prog__tag{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--cancha);margin-bottom:18px;
+}
+.prog h3{font-size:22px;margin-bottom:10px}
+.prog>p{font-size:15px;color:var(--tinta-dim);margin-bottom:22px}
+.prog--destacado>p{color:var(--crema-dim)}
+.prog__specs{list-style:none;margin-top:auto;border-top:1px dashed var(--linea-oscura);padding-top:16px;display:flex;flex-direction:column;gap:9px}
+.prog--destacado .prog__specs{border-top-color:var(--linea)}
+.prog__specs li{
+  display:flex;justify-content:space-between;gap:12px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;
+}
+.prog__specs .k{color:var(--tinta-dim);text-transform:uppercase;letter-spacing:.14em}
+.prog--destacado .prog__specs .k{color:var(--crema-dim)}
+.prog__specs .v{font-weight:600}
+.prog .btn{margin-top:24px;justify-content:center}
+@media(max-width:1020px){.programas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.programas{grid-template-columns:1fr}}
+
+/* ============ RESULTADOS ============ */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.5vw,32px);margin-top:clamp(48px,6vw,72px)}
+.quote{
+  border:1px solid var(--linea);border-radius:6px;padding:32px 30px;
+  background:var(--tinta-2);display:flex;flex-direction:column;gap:20px;
+}
+.quote blockquote{font-size:17px;line-height:1.55;color:var(--crema)}
+.quote blockquote::before{
+  content:"“";display:block;font-size:54px;line-height:.6;color:var(--cancha);
+  margin-bottom:14px;font-weight:700;
+}
+.quote figcaption{margin-top:auto}
+.quote .quien{font-weight:600;font-size:15px}
+.quote .logro{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cancha-hi);margin-top:6px;
+}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+
+/* ============ FAQ ============ */
+.faq{max-width:760px;margin-top:clamp(40px,5vw,60px)}
+.faq details{border-bottom:1px solid var(--linea-oscura)}
+.faq summary{
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:24px 4px;font-weight:600;font-size:18px;cursor:pointer;letter-spacing:-.01em;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";font-family:var(--mono);font-size:22px;color:var(--cancha);
+  transition:transform .25s var(--ease);flex:none;
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 4px 26px;color:var(--tinta-dim);max-width:40em}
+
+/* ============ CTA FINAL ============ */
+.final{background:var(--cancha);color:var(--tinta);position:relative;overflow:hidden}
+.final::before{ /* línea central de cancha, guiño */
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;
+  background:rgba(14,26,21,.18);
+}
+.final .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px}
+.final h2{max-width:12em}
+.final p{max-width:30em;color:rgba(14,26,21,.75);font-size:18px}
+.final .btn--tinta{background:var(--tinta);color:var(--crema)}
+.final .btn--tinta:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(14,26,21,.4)}
+.final .eyebrow::before{background:var(--tinta)}
+.final__nota{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(14,26,21,.6);
+}
+
+/* ============ FOOTER ============ */
+.footer{padding:60px 0 40px;border-top:1px solid var(--linea)}
+.footer .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.footer img{height:74px;width:auto}
+.footer__info{display:flex;flex-direction:column;gap:4px}
+.footer__info b{font-size:16px}
+.footer__info span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--crema-dim)}
+.footer__links{margin-left:auto;display:flex;gap:24px;list-style:none}
+.footer__links a{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--crema-dim);text-decoration:none;transition:color .2s;
+}
+.footer__links a:hover{color:var(--cancha-hi)}
+@media(max-width:700px){.footer__links{margin-left:0}}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="nav__logo" href="#" aria-label="Pádel Lab Academy — inicio">
+      <img src="assets/padel-lab-isotipo-negativo.svg" alt="" width="38" height="38">
+      <span><b>PÁDEL LAB</b><small>ACADEMY</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#german">German</a></li>
+        <li><a href="#programas">Programas</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--lleno" href="#reservar">Reservá tu clase</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero__grid">
+    <div>
+      <h1 class="reveal">Tu mejor pádel no llega solo.<br><em>Se entrena.</em></h1>
+      <p class="lead reveal">
+        Academia dirigida por <b>German Neuburger</b>, jugador profesional de
+        <b>1ª categoría</b> con torneos de la <b>Federación Internacional de Pádel</b>.
+        Años de carrera y de enseñanza convertidos en un método: grupos reducidos,
+        plan por objetivos y progreso que se mide en la cancha.
+      </p>
+      <div class="hero__ctas reveal">
+        <a class="btn btn--lleno" href="#reservar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.4.9-.9 1-.7 1.4.9 1.5 2 2.4 3.3 3 .3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.2.6.4 0 .1 0 .7-.2 1.4Z"/></svg>
+          Reservá tu clase de prueba
+        </a>
+        <a class="btn btn--borde" href="#metodo">Conocé el método</a>
+      </div>
+      <p class="hero__proof reveal">1ª categoría <span>·</span> Torneos FIP <span>·</span> Río Cuarto, Córdoba <span>·</span> Argentina</p>
+    </div>
+
+    <!-- Firma visual: la cancha como plano de laboratorio -->
+    <div class="plano reveal" aria-label="Plano técnico de una cancha de pádel con zonas interactivas">
+      <svg viewBox="0 0 1040 470" role="img" aria-hidden="false">
+        <!-- perímetro -->
+        <rect class="linea-cancha" x="60" y="40" width="920" height="380" rx="4"/>
+        <!-- líneas de saque -->
+        <path class="linea-cancha" d="M200 40 V420 M840 40 V420 M200 230 H840" pathLength="2400"/>
+        <!-- red -->
+        <path class="linea-cancha linea-red" d="M520 26 V434" pathLength="2400"/>
+        <!-- cotas -->
+        <text class="cota" x="500" y="458" text-anchor="middle">20 M</text>
+        <text class="cota" x="32" y="235" text-anchor="middle" transform="rotate(-90 32 235)">10 M</text>
+        <text class="cota cota--verde" x="520" y="16" text-anchor="middle">RED</text>
+        <text class="cota" x="680" y="458" text-anchor="middle" font-size="13">6,95 M</text>
+        <!-- trayectoria de bandeja -->
+        <path class="trayectoria" d="M120,300 Q400,60 640,210 Q760,285 905,180"/>
+        <circle class="pelota" cx="120" cy="300" r="7"/>
+        <!-- zonas interactivas (mitad derecha) -->
+        <rect class="zona" x="521" y="41" width="140" height="378" tabindex="0" role="button"
+              aria-label="Zona de red: volea y remate"
+              data-zona="RED — 0 a 3 metros"
+              data-texto="Volea, bandeja y definición. La zona donde el Lab te quiere ver jugar."/>
+        <rect class="zona" x="661" y="41" width="179" height="378" tabindex="0" role="button"
+              aria-label="Zona de transición"
+              data-zona="TRANSICIÓN — 3 a 7 metros"
+              data-texto="Donde se ganan y se pierden los partidos. Acá se entrena la decisión: subir o defender."/>
+        <rect class="zona" x="841" y="41" width="138" height="378" tabindex="0" role="button"
+              aria-label="Zona de fondo: defensa y salida de pared"
+              data-zona="FONDO — Salida de pared"
+              data-texto="Defensa, paredes y construcción del punto. La base de todo jugador de categoría."/>
+      </svg>
+      <p class="plano__lectura" id="lectura" aria-live="polite">
+        <b>PLANO 01 — LA CANCHA</b>
+        Recorré las zonas de la cancha para ver qué se entrena en cada una.
+      </p>
+    </div>
+  </div>
+
+  <!-- cinta de credenciales -->
+  <div class="cinta" style="margin-top:clamp(60px,8vw,100px)" aria-hidden="true">
+    <ul>
+      <li>Pádel Lab Academy</li><li>German Neuburger</li><li>1ª Categoría</li>
+      <li>Circuito FIP</li><li>Sampacho · Córdoba</li><li>Río Cuarto</li>
+      <li>Método · Medición · Resultados</li>
+    </ul>
+    <ul>
+      <li>Pádel Lab Academy</li><li>German Neuburger</li><li>1ª Categoría</li>
+      <li>Circuito FIP</li><li>Sampacho · Córdoba</li><li>Río Cuarto</li>
+      <li>Método · Medición · Resultados</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><div class="stat__n" data-contar="10" data-prefijo="+">+10</div><div class="stat__l">Años de carrera deportiva</div></div>
+      <div class="stat"><div class="stat__n" data-contar="5" data-prefijo="+">+5</div><div class="stat__l">Años dando clases</div></div>
+      <div class="stat"><div class="stat__n">1ª</div><div class="stat__l">Categoría profesional</div></div>
+      <div class="stat"><div class="stat__n">FIP</div><div class="stat__l">Torneos internacionales</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÉTODO ================= -->
+<section class="section section--crema" id="metodo">
+  <div class="wrap">
+    <div class="metodo__head">
+      <p class="eyebrow reveal">El método Lab</p>
+      <h2 class="reveal">Nadie entrena igual, porque nadie juega igual.</h2>
+      <p class="lead reveal">
+        Un laboratorio no adivina: observa, prueba y mide. Cada alumno pasa por el
+        mismo proceso de tres fases que German aplicó en su propia carrera profesional.
+      </p>
+    </div>
+    <div class="fases">
+      <article class="fase reveal">
+        <span class="fase__num">FASE 01</span>
+        <h3>Diagnóstico</h3>
+        <p>Primera sesión en cancha: evaluamos técnica, movimiento y lectura de juego. Salís con un mapa claro de tu nivel real y tus tres prioridades.</p>
+        <p class="fase__dato">Entregable · Informe inicial</p>
+      </article>
+      <article class="fase reveal">
+        <span class="fase__num">FASE 02</span>
+        <h3>Entrenamiento</h3>
+        <p>Plan por objetivos en grupos de nivel real — nunca más de cuatro por cancha. Cada semana trabaja un bloque: pared, volea, bandeja, táctica.</p>
+        <p class="fase__dato">Máx. 4 alumnos por cancha</p>
+      </article>
+      <article class="fase reveal">
+        <span class="fase__num">FASE 03</span>
+        <h3>Medición</h3>
+        <p>Cada ocho semanas repetimos la evaluación y comparamos contra tu punto de partida. Si algo no mejora, se ajusta el plan. Sin sensaciones: datos.</p>
+        <p class="fase__dato">Re-test cada 8 semanas</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GERMAN ================= -->
+<section class="section" id="german">
+  <div class="wrap german">
+    <figure class="retrato reveal">
+      <div class="retrato__marco">
+        <img src="assets/german-campeon.jpg" alt="German Neuburger sosteniendo su paleta y el cartel de primer puesto de un torneo en Río Cuarto" loading="lazy" width="788" height="1400">
+      </div>
+      <figcaption>1º puesto · Arena Club · Río Cuarto</figcaption>
+    </figure>
+    <div class="german__bio">
+      <p class="eyebrow reveal">El profesor</p>
+      <h2 class="reveal" style="margin-top:0">German Neuburger</h2>
+      <p class="reveal">
+        Nacido en <b>Sampacho</b>, departamento Río Cuarto, provincia de Córdoba.
+        Empezó a competir de chico en los clubes del sur cordobés y no paró:
+        jugador profesional de <b>1ª categoría</b>, con participación en distintos
+        circuitos, incluyendo torneos de la <b>Federación Internacional de Pádel (FIP)</b>.
+      </p>
+      <p class="reveal">
+        Lo que enseña no salió de un manual: salió de años de cancha, de viajar a
+        competir y de corregir su propio juego golpe por golpe. Pádel Lab Academy es
+        eso — <b>su carrera convertida en método</b>, al servicio de tu juego.
+      </p>
+      <p class="firma reveal">— De Sampacho al circuito internacional</p>
+      <div class="carrera reveal">
+        <div class="hito">
+          <p class="hito__t">Sampacho, Córdoba</p>
+          <p class="hito__d">Primeros golpes en el club del pueblo. La pared del club como primera maestra.</p>
+        </div>
+        <div class="hito">
+          <p class="hito__t">Río Cuarto — competencia federada</p>
+          <p class="hito__d">Ascenso categoría por categoría y primeros títulos en el circuito cordobés.</p>
+        </div>
+        <div class="hito">
+          <p class="hito__t">1ª categoría — circuito profesional</p>
+          <p class="hito__d">Competencia al máximo nivel del pádel argentino, entre los mejores del país.</p>
+        </div>
+        <div class="hito">
+          <p class="hito__t">Circuito FIP — torneos internacionales</p>
+          <p class="hito__d">Participación en torneos de la Federación Internacional de Pádel.</p>
+        </div>
+        <div class="hito hito--hoy">
+          <p class="hito__t">Hoy — Pádel Lab Academy</p>
+          <p class="hito__d">Todo ese recorrido, puesto a trabajar en tu juego.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMAS ================= -->
+<section class="section section--crema" id="programas">
+  <div class="wrap">
+    <p class="eyebrow reveal">Programas</p>
+    <h2 class="reveal" style="margin-top:22px">Elegí tu punto de partida. El método hace el resto.</h2>
+    <div class="programas">
+      <article class="prog reveal">
+        <p class="prog__tag">Nivel inicial</p>
+        <h3>Iniciación</h3>
+        <p>Desde cero, con la técnica bien hecha desde el primer día. Sin vicios que después cuesten años corregir.</p>
+        <ul class="prog__specs">
+          <li><span class="k">Frecuencia</span><span class="v">2×/semana</span></li>
+          <li><span class="k">Grupo</span><span class="v">Máx. 4</span></li>
+          <li><span class="k">Duración</span><span class="v">60 min</span></li>
+        </ul>
+        <a class="btn btn--borde" href="https://wa.me/5493582432355?text=Hola%20German%2C%20quiero%20info%20del%20programa%20INICIACI%C3%93N%20de%20P%C3%A1del%20Lab" target="_blank" rel="noopener">Consultar cupo</a>
+      </article>
+      <article class="prog reveal">
+        <p class="prog__tag">Nivel intermedio</p>
+        <h3>Perfeccionamiento</h3>
+        <p>Para el que ya juega y quiere dejar de repetir los mismos errores. Bloques técnicos + táctica real de partido.</p>
+        <ul class="prog__specs">
+          <li><span class="k">Frecuencia</span><span class="v">2–3×/semana</span></li>
+          <li><span class="k">Grupo</span><span class="v">Máx. 4</span></li>
+          <li><span class="k">Duración</span><span class="v">90 min</span></li>
+        </ul>
+        <a class="btn btn--borde" href="https://wa.me/5493582432355?text=Hola%20German%2C%20quiero%20info%20del%20programa%20PERFECCIONAMIENTO%20de%20P%C3%A1del%20Lab" target="_blank" rel="noopener">Consultar cupo</a>
+      </article>
+      <article class="prog prog--destacado reveal">
+        <p class="prog__tag">El más pedido</p>
+        <h3>Competición</h3>
+        <p>Preparación integral para torneos: física, técnica y cabeza. Plan por objetivos con seguimiento de cada fecha.</p>
+        <ul class="prog__specs">
+          <li><span class="k">Frecuencia</span><span class="v">3×/semana</span></li>
+          <li><span class="k">Grupo</span><span class="v">Máx. 3</span></li>
+          <li><span class="k">Incluye</span><span class="v">Plan torneos</span></li>
+        </ul>
+        <a class="btn btn--lleno" href="https://wa.me/5493582432355?text=Hola%20German%2C%20quiero%20info%20del%20programa%20COMPETICI%C3%93N%20de%20P%C3%A1del%20Lab" target="_blank" rel="noopener">Consultar cupo</a>
+      </article>
+      <article class="prog reveal">
+        <p class="prog__tag">Uno a uno</p>
+        <h3>Individual con German</h3>
+        <p>Una hora, vos y un jugador de 1ª categoría corrigiendo tu juego en vivo. La mejora más rápida que existe.</p>
+        <ul class="prog__specs">
+          <li><span class="k">Formato</span><span class="v">1 a 1</span></li>
+          <li><span class="k">Agenda</span><span class="v">A convenir</span></li>
+          <li><span class="k">Cupos</span><span class="v">Limitados</span></li>
+        </ul>
+        <a class="btn btn--borde" href="https://wa.me/5493582432355?text=Hola%20German%2C%20quiero%20reservar%20una%20clase%20INDIVIDUAL%20en%20P%C3%A1del%20Lab" target="_blank" rel="noopener">Consultar agenda</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTADOS ================= -->
+<section class="section" id="resultados">
+  <div class="wrap">
+    <p class="eyebrow reveal">Resultados del Lab</p>
+    <h2 class="reveal" style="margin-top:22px">La cancha no miente.</h2>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <blockquote>Llevaba tres años estancado en la misma categoría. Con el diagnóstico de German entendí en una tarde lo que venía haciendo mal. En un año ascendí.</blockquote>
+        <figcaption>
+          <p class="quien">Lucas M.</p>
+          <p class="logro">De 6ª a 5ª categoría · 12 meses</p>
+        </figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote>Se nota que compitió en serio. No te tira pelotas: te explica por qué cada golpe va donde va. Las clases son otra cosa.</blockquote>
+        <figcaption>
+          <p class="quien">Carolina R.</p>
+          <p class="logro">Programa perfeccionamiento</p>
+        </figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote>Arranqué de cero a los 40 pensando que ya era tarde. Hoy juego torneos del club y le gano a gente que juega hace años. El método funciona.</blockquote>
+        <figcaption>
+          <p class="quien">Javier T.</p>
+          <p class="logro">De iniciación a torneo interno · 8 meses</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section section--crema" id="faq">
+  <div class="wrap">
+    <p class="eyebrow reveal">Preguntas frecuentes</p>
+    <h2 class="reveal" style="margin-top:22px">Lo que todos preguntan antes de arrancar.</h2>
+    <div class="faq reveal">
+      <details>
+        <summary>¿Necesito saber jugar para empezar?</summary>
+        <p>No. El programa de Iniciación arranca desde cero y es, de hecho, el mejor momento para aprender: sin vicios técnicos que corregir. El diagnóstico inicial define exactamente dónde empezás.</p>
+      </details>
+      <details>
+        <summary>¿Necesito paleta propia?</summary>
+        <p>Para las primeras clases no: la academia te presta el equipo. Cuando avances, German te asesora personalmente qué paleta conviene para tu juego (y cuál no comprar de más).</p>
+      </details>
+      <details>
+        <summary>¿Cómo se arman los grupos?</summary>
+        <p>Por nivel real, no por autopercepción: el diagnóstico inicial te ubica en el grupo correcto. Nunca más de cuatro alumnos por cancha, para que cada pelota cuente.</p>
+      </details>
+      <details>
+        <summary>¿Hay clases para chicos?</summary>
+        <p>Sí, hay grupos formativos por edad. Consultanos por WhatsApp los horarios disponibles de la escuela juvenil.</p>
+      </details>
+      <details>
+        <summary>¿Cómo reservo la clase de prueba?</summary>
+        <p>Escribinos por WhatsApp con el botón de abajo. Te respondemos en el día con los horarios disponibles y coordinamos tu primera sesión de diagnóstico en cancha.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="section final" id="reservar">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="color:var(--tinta)">Reservá tu lugar</p>
+    <h2 class="reveal">La cancha está lista. Faltás vos.</h2>
+    <p class="reveal">Primera clase de diagnóstico en cancha, con devolución técnica incluida. Cupos limitados por grupo — escribinos y te respondemos en el día.</p>
+    <a class="btn btn--tinta reveal" href="https://wa.me/5493582432355?text=Hola%20German%2C%20quiero%20reservar%20mi%20clase%20de%20prueba%20en%20P%C3%A1del%20Lab%20Academy" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1 0-1.5.8-2.2 1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.4.9-.9 1-.7 1.4.9 1.5 2 2.4 3.3 3 .3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.2.6.4 0 .1 0 .7-.2 1.4Z"/></svg>
+      Escribinos por WhatsApp
+    </a>
+    <p class="final__nota reveal">Respuesta en el día · Río Cuarto, Córdoba</p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <img src="assets/padel-lab-emblema.svg" alt="Emblema Pádel Lab Academy">
+    <div class="footer__info">
+      <b>Pádel Lab Academy</b>
+      <span>German Neuburger · Río Cuarto, Córdoba</span>
+      <span>© <span id="anio">2026</span> · Todos los derechos reservados</span>
+    </div>
+    <ul class="footer__links">
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#programas">Programas</a></li>
+      <li><a href="https://instagram.com/germanneuburger" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://wa.me/5493582432355" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Nav: borde al scrollear */
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('is-scrolled', window.scrollY > 10); };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* Reveal on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* Contadores */
+  function animarContador(el){
+    var fin = parseInt(el.dataset.contar,10), pre = el.dataset.prefijo||'';
+    if(reduceMotion){ el.textContent = pre+fin; return; }
+    var t0 = null, dur = 1400;
+    function paso(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t-t0)/dur,1), eased = 1-Math.pow(1-p,3);
+      el.textContent = pre + Math.round(fin*eased);
+      if(p<1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  }
+  var contadores = document.querySelectorAll('[data-contar]');
+  if('IntersectionObserver' in window){
+    var ioC = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ animarContador(e.target); ioC.unobserve(e.target); }
+      });
+    },{threshold:.6});
+    contadores.forEach(function(el){ ioC.observe(el); });
+  }
+
+  /* Zonas del plano de cancha */
+  var lectura = document.getElementById('lectura');
+  var zonas = document.querySelectorAll('.zona');
+  var lecturaInicial = lectura.innerHTML;
+  function mostrarZona(z){
+    zonas.forEach(function(o){ o.classList.remove('is-activa'); });
+    z.classList.add('is-activa');
+    lectura.innerHTML = '<b>'+z.dataset.zona+'</b>'+z.dataset.texto;
+  }
+  zonas.forEach(function(z){
+    z.addEventListener('mouseenter', function(){ mostrarZona(z); });
+    z.addEventListener('focus', function(){ mostrarZona(z); });
+    z.addEventListener('click', function(){ mostrarZona(z); });
+    z.addEventListener('keydown', function(ev){
+      if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); mostrarZona(z); }
+    });
+  });
+  var plano = document.querySelector('.plano svg');
+  plano.addEventListener('mouseleave', function(){
+    zonas.forEach(function(o){ o.classList.remove('is-activa'); });
+    lectura.innerHTML = lecturaInicial;
+  });
+
+  /* Año */
+  document.getElementById('anio').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
