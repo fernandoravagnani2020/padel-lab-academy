@@ -233,19 +233,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
   position:relative;
 }
 .retrato__marco img{
-  width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;
+  width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0%;
   filter:grayscale(1) contrast(1.06) brightness(1.14);
   mix-blend-mode:multiply;
 }
-.retrato::after{ /* borde desplazado */
-  content:"";position:absolute;inset:0;border:1.5px solid var(--cancha);
-  border-radius:6px;transform:translate(16px,16px);z-index:-1;
-}
+.retrato__marco{border:1.5px solid var(--cancha)}
 .retrato figcaption{
-  position:absolute;left:18px;bottom:16px;
+  position:absolute;left:1.5px;right:1.5px;bottom:1.5px;
   font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--crema);background:rgba(14,26,21,.72);
-  padding:8px 14px;border-radius:3px;backdrop-filter:blur(4px);
+  text-transform:uppercase;color:var(--crema);background:rgba(14,26,21,.82);
+  padding:14px 18px;border-radius:0 0 5px 5px;backdrop-filter:blur(6px);
 }
 .german__bio{display:flex;flex-direction:column;gap:22px}
 .german__bio h2{margin-top:20px}
